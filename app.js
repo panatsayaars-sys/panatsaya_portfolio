@@ -23,6 +23,7 @@
       <p class="eyebrow reveal">${esc(hero.eyebrow)}</p>
       <h1 id="hero-title" class="hero-title reveal">${esc(hero.headline)}</h1>
       <p class="hero-intro reveal">${esc(hero.intro)}</p>
+      ${hero.introSecondary ? `<p class="hero-intro hero-intro--sub reveal">${esc(hero.introSecondary)}</p>` : ""}
       <div class="cta-row reveal">
         <a class="btn btn-primary" href="#case-studies">See the case studies</a>
         <a class="btn btn-ghost" href="#contact">Get in touch</a>
@@ -49,6 +50,7 @@
       <li class="stat reveal ${h.placeholder ? "is-placeholder" : ""}">
         <span class="stat-num">${h.value === null ? "—" : esc(h.value)}</span>
         <span class="stat-label">${esc(h.label)}</span>
+        ${h.context ? `<span class="stat-context">${esc(h.context)}</span>` : ""}
       </li>`
     )
     .join("");
@@ -56,9 +58,14 @@
   /* EXPERIENCE */
   $("experienceRoot").innerHTML = data.experience
     .map((job) => {
-      const points = job.points.length
-        ? `<ul class="bullets">${job.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`
+      const list = (items) => `<ul class="bullets">${items.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
+      const pointsBody = job.points.length
+        ? `${job.pointsTitle ? `<h4 class="exp-subhead">${esc(job.pointsTitle)}</h4>` : ""}${list(job.points)}`
         : `<p class="placeholder-note">Role details, dates, and achievements to be added.</p>`;
+      const achievements = job.achievements && job.achievements.length
+        ? `<div class="exp-achieve"><h4 class="exp-subhead">Key achievements</h4>${list(job.achievements)}</div>`
+        : "";
+      const points = pointsBody + achievements;
       return `
       <li class="exp reveal ${job.featured || job.placeholder ? "exp--featured" : ""} ${job.placeholder ? "is-placeholder" : ""}">
         <div class="exp-side">
@@ -95,12 +102,40 @@
     )
     .join("");
 
-  const budgetBlock = (b) => `
-    <div class="kv-grid">
-      <div class="kv"><span class="kv-label">Planned budget</span><span class="kv-value">${show(b.planned)}</span></div>
-      <div class="kv"><span class="kv-label">Actual spend</span><span class="kv-value">${show(b.actual)}</span></div>
-    </div>
-    ${b.note ? `<p class="kv-note">${esc(b.note)}</p>` : ""}`;
+  const BUDGET_TYPE = {
+    planned: "Planned",
+    actual: "Actual spend",
+    contracted: "Contracted",
+    identified: "Identified items",
+  };
+  const budgetBlock = (lines) =>
+    lines && lines.length
+      ? `<div class="kv-grid">${lines
+          .map(
+            (l) => `<div class="kv">
+              <span class="kv-label">${esc(l.label)}<span class="kv-type">${esc(BUDGET_TYPE[l.type] || l.type)}</span></span>
+              <span class="kv-value">${esc(l.value)}</span>
+            </div>`
+          )
+          .join("")}</div>`
+      : `<p>${PENDING}</p>`;
+
+  const scopeBlock = (scope) =>
+    Array.isArray(scope) && scope.length
+      ? `<ul class="bullets">${scope.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`
+      : `<p>${show(scope)}</p>`;
+
+  const factRow = (cs) =>
+    [
+      ["Company", cs.company],
+      ["Client", cs.client],
+      ["Event type", cs.eventType],
+      ["Date", cs.date],
+      ["Venue", cs.venue],
+    ]
+      .filter(([, v]) => v)
+      .map(([k, v]) => `<div class="fact"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
+      .join("");
 
   const resultsBlock = (r) => `
     <div class="kv-grid">
@@ -128,14 +163,15 @@
         <div class="case-body">
           <p class="case-cat">${esc(cs.category)}</p>
           <h3 class="case-title">${cs.title ? esc(cs.title) : "Case study to be added"}</h3>
-          <p class="case-meta">${cs.client ? esc(cs.client) : PENDING}${cs.date ? ` · ${esc(cs.date)}` : ""}</p>
-          <p class="case-overview">${show(cs.overview)}</p>
+          <p class="case-meta">${[cs.company, cs.date].filter(Boolean).map(esc).join(" · ")}</p>
+          ${cs.overview ? `<p class="case-overview">${esc(cs.overview)}</p>` : ""}
+          <dl class="case-facts">${factRow(cs)}</dl>
           <button type="button" class="case-toggle" aria-expanded="false" aria-controls="details-${esc(cs.id)}">
             <span class="case-toggle-text">View details</span><span class="case-toggle-icon" aria-hidden="true"></span>
           </button>
           <div class="case-details" id="details-${esc(cs.id)}" hidden>
             <div class="detail"><h4>My responsibilities</h4>${responsibilities}</div>
-            <div class="detail"><h4>Event scope</h4><p>${show(cs.scope)}</p></div>
+            <div class="detail"><h4>Event scope</h4>${scopeBlock(cs.scope)}</div>
             <div class="detail"><h4>Budget</h4>${budgetBlock(cs.budget)}</div>
             <div class="detail"><h4>Results</h4>${resultsBlock(cs.results)}</div>
             <div class="detail"><h4>Gallery</h4><div class="thumbs">${gallery}</div></div>
@@ -210,7 +246,7 @@
       (c) => `
       <li class="comp reveal">
         <h3>${esc(c.title)}</h3>
-        <p>${esc(c.text)}</p>
+        ${c.items ? `<ul class="comp-items">${c.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : `<p>${esc(c.text)}</p>`}
       </li>`
     )
     .join("");
@@ -225,6 +261,7 @@
       <p class="eyebrow">Let&apos;s talk</p>
       <h2 id="contact-title" class="contact-title">${esc(closing.headline)}</h2>
       <p class="contact-text">${esc(closing.text)}</p>
+      ${closing.textSecondary ? `<p class="contact-text">${esc(closing.textSecondary)}</p>` : ""}
       <a class="btn btn-primary" href="mailto:${esc(contact.email)}">Email me</a>
     </div>
     <dl class="contact-card reveal">
