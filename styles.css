@@ -463,3 +463,62 @@ div.thumb { cursor: default; }
 .comp-items li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.9rem; transition: border-color 0.25s var(--ease), color 0.25s var(--ease); }
 .comp-items li:hover { border-color: var(--orange); color: var(--orange); }
 @media (max-width: 640px) { .case-facts { grid-template-columns: 1fr; } }
+
+/* Hero: two-line headline + tagline */
+.hero-title { font-size: clamp(2.6rem, 6.2vw, 5.8rem); }
+.hero-line { display: block; }
+.hero-line:last-child { color: var(--orange); }
+.hero-tagline { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.35; max-width: 40ch; text-wrap: balance; }
+
+/* Experience: ownership groups, quarterly performance */
+.exp-groups { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.exp-group { border-bottom: 1px solid var(--line); }
+.exp-group summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 14px 0; cursor: pointer; list-style: none;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.02rem;
+  transition: color 0.2s var(--ease);
+}
+.exp-group summary::-webkit-details-marker { display: none; }
+.exp-group summary::after { content: "+"; font-size: 1.3rem; line-height: 1; color: var(--orange); transition: transform 0.25s var(--ease); }
+.exp-group[open] summary::after { transform: rotate(45deg); }
+.exp-group summary:hover { color: var(--orange); }
+.exp-group summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.exp-group .bullets { padding-bottom: 16px; }
+
+.quarters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.quarter { padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.quarter-name { font-family: var(--font-display); font-weight: 800; font-size: 1rem; }
+.quarter-note { margin-top: 4px; font-size: 0.82rem; font-style: italic; color: var(--muted); }
+.quarter-lines { margin-top: 12px; display: flex; flex-direction: column; }
+.q-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line-soft); }
+.q-line dt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--muted); }
+.q-line dd { font-family: var(--font-display); font-weight: 800; font-size: 0.98rem; text-align: right; white-space: nowrap; }
+.q-line--target dd { font-weight: 600; color: var(--muted); }
+.exp-portfolio { margin-top: 14px; font-size: 0.92rem; color: var(--muted); max-width: 68ch; }
+.exp-portfolio span { display: block; margin-bottom: 4px; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+@media (max-width: 760px) { .quarters { grid-template-columns: 1fr; } }
+
+/* Case study subtitle + objective */
+.case-subtitle { font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; color: var(--orange); margin-top: -4px; }
+.detail-text { font-size: 0.96rem; max-width: 62ch; }
+
+/* Approach */
+.approach { background: var(--ink); color: var(--paper); }
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line-light); }
+.step { display: flex; flex-direction: column; gap: 10px; padding: 28px 20px 8px 0; border-right: 1px solid var(--line-light); }
+.step + .step { padding-left: 20px; }
+.step:last-child { border-right: 0; }
+.step-num { font-family: var(--font-display); font-weight: 850; font-stretch: 78%; font-size: 2.6rem; line-height: 1; color: var(--orange); transition: transform 0.3s var(--ease); }
+.step:hover .step-num { transform: translateY(-4px); }
+.step h3 { font-size: 1.15rem; font-weight: 800; }
+.step p { font-size: 0.92rem; color: rgba(255, 249, 236, 0.72); }
+@media (max-width: 960px) {
+  .steps { grid-template-columns: 1fr; }
+  .step, .step + .step { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--line-light); }
+  .step h3 { flex: 1; }
+  .step p { flex-basis: 100%; }
+}
+
+/* Closing sign-off */
+.contact-signoff { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.15rem, 1.8vw, 1.45rem); color: var(--orange); max-width: 34ch; }

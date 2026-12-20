@@ -21,9 +21,9 @@
   $("heroRoot").innerHTML = `
     <div class="hero-copy">
       <p class="eyebrow reveal">${esc(hero.eyebrow)}</p>
-      <h1 id="hero-title" class="hero-title reveal">${esc(hero.headline)}</h1>
-      <p class="hero-intro reveal">${esc(hero.intro)}</p>
-      ${hero.introSecondary ? `<p class="hero-intro hero-intro--sub reveal">${esc(hero.introSecondary)}</p>` : ""}
+      <h1 id="hero-title" class="hero-title reveal">${[].concat(hero.headline).map((line) => `<span class="hero-line">${esc(line)}</span>`).join(" ")}</h1>
+      ${hero.tagline ? `<p class="hero-tagline reveal">${esc(hero.tagline)}</p>` : ""}
+      ${[].concat(hero.intro).map((p, i) => `<p class="hero-intro ${i ? "hero-intro--sub" : ""} reveal">${esc(p)}</p>`).join("")}
       <div class="cta-row reveal">
         <a class="btn btn-primary" href="#case-studies">See the case studies</a>
         <a class="btn btn-ghost" href="#contact">Get in touch</a>
@@ -37,7 +37,7 @@
   $("heroMeta").innerHTML = `
     <dl class="wrap meta-row">
       <div><dt>Name</dt><dd>${esc(meta.name)} (${esc(meta.nickname)})</dd></div>
-      <div><dt>Role</dt><dd>${esc(meta.role)}</dd></div>
+      <div><dt>Currently</dt><dd>${esc(meta.currentRole || meta.role)}</dd></div>
       <div><dt>Based in</dt><dd>${esc(meta.location)}</dd></div>
       <div><dt>In the field since</dt><dd>${esc(meta.inFieldSince)}</dd></div>
       <div><dt>Open to</dt><dd>${esc(meta.targetRole)}</dd></div>
@@ -59,13 +59,48 @@
   $("experienceRoot").innerHTML = data.experience
     .map((job) => {
       const list = (items) => `<ul class="bullets">${items.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
-      const pointsBody = job.points.length
-        ? `${job.pointsTitle ? `<h4 class="exp-subhead">${esc(job.pointsTitle)}</h4>` : ""}${list(job.points)}`
-        : `<p class="placeholder-note">Role details, dates, and achievements to be added.</p>`;
-      const achievements = job.achievements && job.achievements.length
-        ? `<div class="exp-achieve"><h4 class="exp-subhead">Key achievements</h4>${list(job.achievements)}</div>`
+      let pointsBody;
+      if (job.groups && job.groups.length) {
+        pointsBody = `<h4 class="exp-subhead">Key areas of ownership</h4>
+          <div class="exp-groups">${job.groups
+            .map(
+              (g, i) => `<details class="exp-group" ${i === 0 ? "open" : ""}>
+                <summary>${esc(g.title)}</summary>${list(g.items)}
+              </details>`
+            )
+            .join("")}</div>`;
+      } else if (job.points && job.points.length) {
+        pointsBody = `${job.pointsTitle ? `<h4 class="exp-subhead">${esc(job.pointsTitle)}</h4>` : ""}${list(job.points)}`;
+      } else {
+        pointsBody = `<p class="placeholder-note">Role details, dates, and achievements to be added.</p>`;
+      }
+      const quarters = job.quarters && job.quarters.length
+        ? `<h4 class="exp-subhead">Quarterly event portfolio performance</h4>
+          <div class="quarters">${job.quarters
+            .map(
+              (q) => `<div class="quarter">
+                <p class="quarter-name">${esc(q.name)}</p>
+                ${q.note ? `<p class="quarter-note">${esc(q.note)}</p>` : ""}
+                <dl class="quarter-lines">${q.lines
+                  .map(
+                    (l) => `<div class="q-line ${l.kind === "target" ? "q-line--target" : ""}">
+                      <dt>${esc(l.label)}${l.kind === "target" ? '<span class="kv-type">Target / plan</span>' : ""}</dt>
+                      <dd>${esc(l.value)}</dd>
+                    </div>`
+                  )
+                  .join("")}</dl>
+              </div>`
+            )
+            .join("")}</div>`
         : "";
-      const points = pointsBody + achievements;
+      const achievements = job.achievements && job.achievements.length
+        ? `<div class="exp-achieve"><h4 class="exp-subhead">${esc(job.achievementsTitle || "Key achievements")}</h4>${list(job.achievements)}</div>`
+        : "";
+      const portfolio = job.portfolio
+        ? `<p class="exp-portfolio"><span>Event portfolio</span>${esc(job.portfolio)}</p>`
+        : "";
+      const points = pointsBody + quarters + achievements + portfolio;
+      const summary = [].concat(job.summary || []).map((s) => `<p class="exp-summary">${esc(s)}</p>`).join("");
       return `
       <li class="exp reveal ${job.featured || job.placeholder ? "exp--featured" : ""} ${job.placeholder ? "is-placeholder" : ""}">
         <div class="exp-side">
@@ -75,7 +110,7 @@
         </div>
         <div class="exp-body">
           <p class="exp-title">${show(job.title)}</p>
-          ${job.summary ? `<p class="exp-summary">${esc(job.summary)}</p>` : ""}
+          ${summary}
           ${points}
         </div>
       </li>`;
@@ -129,7 +164,6 @@
     [
       ["Company", cs.company],
       ["Client", cs.client],
-      ["Event type", cs.eventType],
       ["Date", cs.date],
       ["Venue", cs.venue],
     ]
@@ -137,7 +171,9 @@
       .map(([k, v]) => `<div class="fact"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
       .join("");
 
-  const resultsBlock = (r) => `
+  const resultsBlock = (r) => r.hideAttendance
+    ? (r.other.length ? `<ul class="bullets">${r.other.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>` : `<p>${PENDING}</p>`)
+    : `
     <div class="kv-grid">
       <div class="kv"><span class="kv-label">Registrations</span><span class="kv-value">${show(r.registrations)}</span></div>
       <div class="kv"><span class="kv-label">Actual attendance</span><span class="kv-value">${show(r.attendance)}</span></div>
@@ -147,9 +183,11 @@
   $("caseRoot").innerHTML = data.caseStudies
     .map((cs) => {
       const cover = cs.images[0];
-      const responsibilities = cs.responsibilities.length
-        ? `<ul class="bullets">${cs.responsibilities.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`
+      const ownershipItems = cs.ownership || cs.responsibilities || [];
+      const responsibilities = ownershipItems.length
+        ? `<ul class="bullets">${ownershipItems.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`
         : `<p>${PENDING}</p>`;
+      const scopeItems = cs.highlights && cs.highlights.length ? cs.highlights : cs.scope;
       const gallery = cs.images
         .map((img) =>
           img.src
@@ -163,6 +201,7 @@
         <div class="case-body">
           <p class="case-cat">${esc(cs.category)}</p>
           <h3 class="case-title">${cs.title ? esc(cs.title) : "Case study to be added"}</h3>
+          ${cs.subtitle ? `<p class="case-subtitle">${esc(cs.subtitle)}</p>` : ""}
           <p class="case-meta">${[cs.company, cs.date].filter(Boolean).map(esc).join(" · ")}</p>
           ${cs.overview ? `<p class="case-overview">${esc(cs.overview)}</p>` : ""}
           <dl class="case-facts">${factRow(cs)}</dl>
@@ -170,8 +209,9 @@
             <span class="case-toggle-text">View details</span><span class="case-toggle-icon" aria-hidden="true"></span>
           </button>
           <div class="case-details" id="details-${esc(cs.id)}" hidden>
-            <div class="detail"><h4>My responsibilities</h4>${responsibilities}</div>
-            <div class="detail"><h4>Event scope</h4>${scopeBlock(cs.scope)}</div>
+            ${cs.objective ? `<div class="detail"><h4>Project objective</h4><p class="detail-text">${esc(cs.objective)}</p></div>` : ""}
+            <div class="detail"><h4>My ownership</h4>${responsibilities}</div>
+            <div class="detail"><h4>Event scope &amp; highlights</h4>${scopeBlock(scopeItems)}</div>
             <div class="detail"><h4>Budget</h4>${budgetBlock(cs.budget)}</div>
             <div class="detail"><h4>Results</h4>${resultsBlock(cs.results)}</div>
             <div class="detail"><h4>Gallery</h4><div class="thumbs">${gallery}</div></div>
@@ -211,7 +251,23 @@
     })
   );
 
+  /* APPROACH */
+  if (data.approach) {
+    $("approach-title").textContent = data.approach.headline;
+    $("approachRoot").innerHTML = data.approach.steps
+      .map(
+        (s, i) => `
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.text)}</p>
+        </li>`
+      )
+      .join("");
+  }
+
   /* GALLERY */
+  if (data.gallery.headline) $("gallery-title").textContent = data.gallery.headline;
   $("galleryIntro").textContent = data.gallery.intro;
   $("galleryRoot").innerHTML = data.gallery.photos
     .map((p) =>
@@ -260,8 +316,8 @@
     <div class="contact-copy reveal">
       <p class="eyebrow">Let&apos;s talk</p>
       <h2 id="contact-title" class="contact-title">${esc(closing.headline)}</h2>
-      <p class="contact-text">${esc(closing.text)}</p>
-      ${closing.textSecondary ? `<p class="contact-text">${esc(closing.textSecondary)}</p>` : ""}
+      ${(closing.paragraphs || [closing.text, closing.textSecondary]).filter(Boolean).map((p) => `<p class="contact-text">${esc(p)}</p>`).join("")}
+      ${closing.signoff ? `<p class="contact-signoff">${esc(closing.signoff)}</p>` : ""}
       <a class="btn btn-primary" href="mailto:${esc(contact.email)}">Email me</a>
     </div>
     <dl class="contact-card reveal">
@@ -304,7 +360,7 @@
         }),
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
-    document.querySelectorAll(".stat-grid, .exp-list, .case-grid, .gallery, .comp-list").forEach((group) =>
+    document.querySelectorAll(".stat-grid, .exp-list, .case-grid, .gallery, .comp-list, .steps").forEach((group) =>
       group.querySelectorAll(":scope > .reveal").forEach((el, i) => el.style.setProperty("--delay", `${(i % 4) * 70}ms`))
     );
     revealEls.forEach((el) => io.observe(el));

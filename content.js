@@ -17,19 +17,23 @@ window.PORTFOLIO = {
   meta: {
     name: "Panatsaya Areesamarn",
     nickname: "Nut",
-    role: "Event & Content Executive, upGrad Thailand",
+    role: "Event & Marketing Project Management Professional",
+    currentRole: "Event & Content Executive, upGrad Thailand",
     targetRole: "Event Project Lead",
     location: "Bangkok, Thailand",
     inFieldSince: "2021",
   },
 
   hero: {
-    eyebrow: "Events · Brand Activations · Project Leadership",
-    headline: "Turning ideas into impactful events & experiences.",
-    intro:
-      "Event & Marketing Project Management Professional with 5+ years of experience across event management, corporate workshops, brand activation, partnerships, and marketing.",
-    introSecondary:
-      "Experienced in managing projects end-to-end — from concept development, budget planning, and vendor sourcing to on-site execution and post-event performance evaluation.",
+    eyebrow: "Event & Marketing Project Management",
+    // Each line renders on its own; the last line is highlighted.
+    headline: ["From strategy to execution.", "From experiences to impact."],
+    tagline: "Turning ideas into meaningful experiences and measurable business outcomes.",
+    intro: [
+      "Event & Marketing Project Management Professional with 5+ years of experience across event management, experiential marketing, corporate workshops, brand activations, and strategic partnerships.",
+      "Experienced in independently leading projects from initial concept to final delivery, combining strategic thinking, creative development, financial management, stakeholder coordination, and operational excellence.",
+      "I bring together people, ideas, and resources to deliver impactful experiences that align with business objectives and create lasting value.",
+    ],
     portrait: {
       src: "images/profile-portrait.jpg",
       alt: "Portrait of Panatsaya Areesamarn",
@@ -37,12 +41,16 @@ window.PORTFOLIO = {
   },
 
   highlights: [
+    { value: "5+", label: "Years of professional experience", context: "Events, marketing & partnerships" },
     { value: "19", label: "Events delivered", context: "upGrad · across two quarterly reporting periods" },
-    { value: "302", label: "Reported attendees", context: "upGrad · actual attendance, not registrations" },
-    { value: "$282K", label: "Reported event revenue", context: "upGrad · USD 282,484" },
-    { value: "122%", label: "Current quarter revenue target", context: "upGrad · achieved before quarter-end" },
-    { value: "฿1M", label: "Influencer fund managed", context: "WeStride · KOL & influencer marketing" },
+    { value: "302", label: "Attendees engaged", context: "upGrad · actual attendance, not registrations" },
+    { value: "25", label: "Enrollments generated", context: "upGrad · through reported event activities" },
+    { value: "$282K+", label: "Reported event revenue", context: "upGrad · USD 282,484" },
+    { value: "$17K+", label: "Event expenditure managed", context: "upGrad · actual spend, USD 17,150.96" },
+    { value: "122%", label: "Current quarter revenue target", context: "upGrad · OND 2026 (121.82%), before quarter-end" },
+    { value: "฿1M", label: "Influencer marketing fund managed", context: "WeStride · KOL & influencer marketing" },
     { value: "5x", label: "Influencer campaign ROI", context: "WeStride · on the THB 1M fund" },
+    { value: "10x", label: "ARR growth contributed to", context: "WeStride · USD 200,000 to USD 2 million" },
   ],
 
   experience: [
@@ -51,27 +59,99 @@ window.PORTFOLIO = {
       sector: "EdTech · International education",
       title: "Event & Content Executive",
       period: "Jun 2026 – Present",
-      summary:
-        "Independently manage the full event lifecycle for international university partners in Thailand, including exhibitions, conferences, open houses, networking events, workshops, and webinars.",
-      pointsTitle: "Roles & responsibilities",
-      points: [
-        "Develop event concepts, strategies, proposals, and execution plans.",
-        "Own event budget planning, forecasting, expense management, and cost control.",
-        "Independently source, evaluate, and negotiate with vendors, venues, suppliers, and external partners.",
-        "Develop event agendas, timelines, and operational plans.",
-        "Coordinate international university representatives, guest speakers, and internal stakeholders.",
-        "Manage event production, marketing collateral, registration, and promotional campaigns.",
-        "Lead on-site operations, staff coordination, logistics, and attendee experience.",
-        "Independently conduct post-event evaluations and prepare performance reports.",
-        "Analyze event performance, enrollment conversion, revenue, and budget utilization.",
+      summary: [
+        "Lead the end-to-end planning, management, and execution of event initiatives for international university partners in Thailand, taking full ownership of event strategy, financial planning, production, stakeholder management, and performance evaluation.",
+        "Operate as the primary owner of local event projects, independently transforming business objectives into actionable event strategies and delivering experiences that support brand awareness, audience engagement, lead generation, and revenue growth.",
       ],
+      groups: [
+        {
+          title: "Event Strategy & Project Leadership",
+          items: [
+            "Translate business and revenue objectives into strategic event plans.",
+            "Independently develop event concepts, proposals, formats, and execution roadmaps.",
+            "Manage multiple event projects simultaneously across different university partners and audience segments.",
+            "Establish project timelines, priorities, deliverables, and success metrics.",
+          ],
+        },
+        {
+          title: "Budget & Commercial Management",
+          items: [
+            "Own quarterly event budget planning, forecasting, and expenditure management.",
+            "Allocate financial resources across multiple event initiatives based on business priorities.",
+            "Independently source, evaluate, and negotiate with venues, vendors, suppliers, and external partners.",
+            "Manage procurement processes, purchase orders, expense approvals, and budget reconciliation.",
+            "Evaluate event investment against enrollment, revenue, and business performance.",
+          ],
+        },
+        {
+          title: "Creative & Event Experience Development",
+          items: [
+            "Develop event concepts, agendas, audience journeys, and engagement activities.",
+            "Oversee event branding, exhibition materials, marketing collateral, and promotional assets.",
+            "Coordinate event communications, registration campaigns, and attendee engagement.",
+            "Ensure consistency between brand positioning and the overall event experience.",
+          ],
+        },
+        {
+          title: "Stakeholder & Operational Management",
+          items: [
+            "Coordinate international university representatives, academic leaders, guest speakers, vendors, and internal teams.",
+            "Lead event logistics, production schedules, staffing, and on-site operations.",
+            "Manage operational challenges and changing requirements throughout the project lifecycle.",
+            "Oversee photography, videography, and post-event content production.",
+          ],
+        },
+        {
+          title: "Performance & Business Impact",
+          items: [
+            "Independently conduct post-event evaluations and performance reporting.",
+            "Analyze attendance, enrollment conversion, expenditure, and revenue performance.",
+            "Identify opportunities to improve future event strategies and resource allocation.",
+            "Develop quarterly event plans aligned with business growth objectives.",
+          ],
+        },
+      ],
+      // Each line has a `kind` so targets/budgets never read as actuals.
+      quarters: [
+        {
+          name: "July – September 2026 (JAS)",
+          note: null,
+          lines: [
+            { label: "Events delivered", value: "11" },
+            { label: "Attendees", value: "181" },
+            { label: "Enrollments", value: "12" },
+            { label: "Actual event expenditure", value: "USD 6,244.96" },
+            { label: "Actual event revenue", value: "USD 140,320" },
+          ],
+        },
+        {
+          name: "October – December 2026 (OND)",
+          note: "Quarter in progress at the time of reporting.",
+          lines: [
+            { label: "Events planned", value: "10", kind: "target" },
+            { label: "Events delivered", value: "8" },
+            { label: "Attendees", value: "121" },
+            { label: "Quarterly event budget", value: "USD 12,580", kind: "target" },
+            { label: "Actual event expenditure", value: "USD 10,906" },
+            { label: "Enrollment target", value: "15", kind: "target" },
+            { label: "Actual enrollments", value: "13" },
+            { label: "Revenue target", value: "USD 116,700", kind: "target" },
+            { label: "Actual event revenue", value: "USD 142,164" },
+            { label: "Revenue target achievement", value: "121.82%" },
+          ],
+        },
+      ],
+      achievementsTitle: "Combined business impact · two quarterly reporting periods",
       achievements: [
-        "Successfully delivered 19 events across two quarterly reporting periods.",
-        "Engaged 302 attendees and generated 25 reported enrollments.",
-        "Managed USD 17,150.96 in reported event expenditure.",
-        "Contributed to USD 282,484 in reported event revenue.",
-        "Achieved approximately 122% of the current quarter's revenue target before quarter-end.",
+        "19 events successfully delivered",
+        "302 attendees engaged",
+        "25 reported enrollments",
+        "USD 17,150.96 in event expenditure managed",
+        "USD 282,484 in reported event revenue",
+        "Approximately 122% of the OND revenue target achieved before quarter-end",
       ],
+      portfolio:
+        "International education exhibitions, industry conferences, university open houses, executive networking events, experiential workshops, academic information sessions, and webinars.",
       featured: true,
     },
     {
@@ -79,24 +159,52 @@ window.PORTFOLIO = {
       sector: "Startup · EdTech",
       title: "Marketing & Project Manager",
       period: "Oct 2022 – Jul 2026",
-      summary:
-        "Led marketing initiatives, corporate training projects, and experiential workshops, combining strategic planning, client management, and hands-on event execution.",
-      pointsTitle: "Roles & responsibilities",
-      points: [
-        "Independently conceptualized, planned, and organized corporate workshops and training programs.",
-        "Developed workshop agendas, activities, and execution plans tailored to client objectives.",
-        "Managed corporate client relationships from initial discussions to project delivery.",
-        "Sourced and coordinated professional trainers, mentors, and guest speakers.",
-        "Served as an MC and event host, facilitating sessions and participant engagement.",
-        "Managed project timelines, logistics, resources, and on-site operations.",
-        "Led a cross-functional team of five.",
-        "Managed influencer partnerships, marketing campaigns, and exhibition activations.",
+      summary: [
+        "Led marketing projects, corporate learning experiences, strategic partnerships, and experiential workshops, combining commercial objectives with creative planning and hands-on project execution.",
+        "Took ownership of corporate training projects from initial client consultation and concept development to program delivery, participant engagement, and project completion.",
       ],
+      groups: [
+        {
+          title: "Corporate Projects & Experiential Learning",
+          items: [
+            "Independently conceptualized, designed, and delivered corporate workshops and training programs.",
+            "Translated client requirements into tailored learning experiences and actionable project plans.",
+            "Developed workshop structures, agendas, activities, and participant journeys.",
+            "Managed project timelines, resources, logistics, and operational requirements.",
+          ],
+        },
+        {
+          title: "Client & Stakeholder Management",
+          items: [
+            "Served as a primary point of contact for corporate clients throughout the project lifecycle.",
+            "Coordinated professional trainers, mentors, guest speakers, and external partners.",
+            "Managed client expectations and aligned project deliverables with business objectives.",
+            "Led a cross-functional team of five.",
+          ],
+        },
+        {
+          title: "Event Hosting & Facilitation",
+          items: [
+            "Served as an MC, event host, and workshop facilitator.",
+            "Managed session flow, speaker transitions, and participant engagement.",
+            "Created interactive environments that encouraged collaboration and active participation.",
+          ],
+        },
+        {
+          title: "Marketing & Brand Activation",
+          items: [
+            "Led integrated marketing campaigns, influencer partnerships, and exhibition activations.",
+            "Managed influencer sourcing, negotiation, campaign development, and performance evaluation.",
+            "Connected marketing initiatives with customer acquisition and commercial growth objectives.",
+          ],
+        },
+      ],
+      achievementsTitle: "Key business achievements",
       achievements: [
-        "Scaled annual recurring revenue from USD 200,000 to USD 2 million.",
+        "Contributed to scaling annual recurring revenue from USD 200,000 to USD 2 million.",
         "Managed a THB 1 million KOL and influencer marketing fund, achieving 5x ROI.",
         "Reduced cost per lead by 70%, from USD 10 to USD 3.",
-        "Delivered corporate training projects for organizations including MEA and BG Container Glass.",
+        "Delivered corporate training and workshop projects for organizations including the Metropolitan Electricity Authority (MEA) and BG Container Glass (BGC).",
       ],
       featured: true,
     },
@@ -160,7 +268,8 @@ window.PORTFOLIO = {
 
   /*
     Case study fields:
-      company, client, eventType, date, venue
+      title, subtitle, company, client, category, date, venue
+      overview, objective, ownership: [], highlights: []
       budget:  [{ type, label, value }]
       results: { registrations, attendance, other: [] }
   */
@@ -168,23 +277,26 @@ window.PORTFOLIO = {
     {
       id: "ocsc-expo-2026",
       title: "OCSC International Education Expo 2026",
-      company: "upGrad",
+      subtitle: "International Exhibition & Multi-Brand Activation",
+      company: "upGrad Thailand",
       client: null,
       category: "Exhibitions & Brand Activations",
-      eventType: "Exhibition & Brand Activation",
       date: "14–15 November 2026",
       venue: "Siam Paragon Hall, Bangkok",
       overview:
-        "A two-day international education exhibition representing four international university partners, designed to increase brand awareness, engage prospective learners, and generate qualified leads.",
-      responsibilities: [
-        "End-to-end event planning and budget management",
-        "Booth design and exhibition preparation",
-        "Vendor sourcing and coordination",
-        "Staff scheduling and on-site operations",
-        "Marketing collateral and merchandise production",
-        "Lead generation and performance reporting",
+        "A large-scale international education exhibition bringing together education providers and prospective learners. The project involved representing four international university partners within a unified brand experience.",
+      objective:
+        "Strengthen brand visibility, showcase international higher education opportunities, engage prospective learners, and generate qualified leads.",
+      ownership: [
+        "End-to-end exhibition planning and project management",
+        "Booth concept and exhibition preparation",
+        "Vendor sourcing and production coordination",
+        "Multi-university stakeholder management",
+        "Staff allocation and operational planning",
+        "Marketing collateral and merchandise development",
+        "On-site execution and performance evaluation",
       ],
-      scope: ["3 × 2 metre exhibition booth", "Four international university partners", "Two-day exhibition"],
+      highlights: ["Two-day exhibition activation", "Four international university partners", "3 × 2 metre exhibition booth"],
       budget: [],
       results: { registrations: null, attendance: null, other: ["Seven leads recorded on the first day"] },
       images: [{ src: null, alt: "OCSC International Education Expo 2026 booth — photo to be added" }],
@@ -192,23 +304,29 @@ window.PORTFOLIO = {
     {
       id: "edgewood-open-house-2026",
       title: "Edgewood University Open House 2026",
-      company: "upGrad",
+      subtitle: "International University Engagement & Recruitment Event",
+      company: "upGrad Thailand",
       client: null,
       category: "Conferences & Open Houses",
-      eventType: "University Open House",
       date: "21 November 2026",
       venue: "Skyview Hotel Bangkok",
       overview:
-        "An in-person university open house connecting prospective learners with international university representatives and academic advisors.",
-      responsibilities: [
-        "Event concept and agenda development",
-        "Budget planning and cost management",
+        "An in-person university engagement experience connecting prospective learners with international academic representatives and education advisors.",
+      objective:
+        "Build trust with prospective learners, strengthen university credibility, and support informed enrollment decisions through direct academic engagement.",
+      ownership: [
+        "Event concept and experience development",
+        "End-to-end project and financial management",
         "Venue sourcing and vendor negotiation",
-        "International speaker coordination",
-        "Marketing and registration management",
-        "On-site execution and post-event evaluation",
+        "International academic speaker coordination",
+        "Agenda development and session planning",
+        "Registration and marketing management",
+        "On-site operations and post-event evaluation",
       ],
-      scope: ["In-person open house", "International university representatives and academic advisors"],
+      highlights: [
+        "International university representative participation",
+        "Integrated academic presentations and advisory sessions",
+      ],
       budget: [{ type: "planned", label: "Venue-related budget", value: "Approx. THB 61,700" }],
       results: { registrations: "24 (recorded ahead of the event)", attendance: null, other: [] },
       images: [{ src: null, alt: "Edgewood University Open House 2026 — photo to be added" }],
@@ -216,24 +334,31 @@ window.PORTFOLIO = {
     {
       id: "ggu-coffee-chat-2026",
       title: "Golden Gate University Coffee Chat & Networking",
-      company: "upGrad",
+      subtitle: "Experiential Marketing & Community Engagement",
+      company: "upGrad Thailand",
       client: null,
       category: "Networking Events",
-      eventType: "Networking & Experiential Workshop",
       date: "13 December 2026",
       venue: "Skyview Hotel Bangkok",
       overview:
-        "An interactive networking event designed to connect prospective students with existing learners through experience sharing, professional networking, and a LEGO® SERIOUS PLAY® workshop.",
-      responsibilities: [
-        "Event concept and experience design",
-        "Budget planning and venue sourcing",
-        "Speaker and workshop coordination",
-        "Vendor and production management",
-        "Event promotion and registration",
-        "Photography and videography coordination",
-        "On-site execution and post-event content",
+        "An interactive networking experience bringing together prospective students and existing learners through professional networking, authentic experience sharing, and a LEGO® SERIOUS PLAY® workshop.",
+      objective:
+        "Create meaningful connections, strengthen learner confidence, and demonstrate the value of online higher education through an engaging and participatory experience.",
+      ownership: [
+        "Event strategy and creative concept development",
+        "Audience experience and workshop design",
+        "Budget planning and vendor management",
+        "Speaker sourcing and coordination",
+        "Venue selection and operational planning",
+        "Event marketing and registration",
+        "Photography and videography production",
+        "On-site execution and post-event content development",
       ],
-      scope: ["Experience sharing with existing learners", "Professional networking", "LEGO® SERIOUS PLAY® workshop"],
+      highlights: [
+        "Experiential learning through LEGO® SERIOUS PLAY®",
+        "Learner-led experience sharing",
+        "Professional networking and community engagement",
+      ],
       budget: [{ type: "identified", label: "Identified budget items", value: "THB 36,600" }],
       results: { registrations: "35 (as of 8 December)", attendance: null, other: [] },
       images: [{ src: null, alt: "Golden Gate University Coffee Chat & Networking — photo to be added" }],
@@ -241,21 +366,24 @@ window.PORTFOLIO = {
     {
       id: "festival-of-education-2026",
       title: "Festival of Education Thailand 2026",
-      company: "upGrad",
+      subtitle: "Industry Conference & Brand Activation",
+      company: "upGrad Thailand",
       client: null,
       category: "Conferences & Open Houses",
-      eventType: "Conference & Exhibition",
       date: "7 November 2026",
       venue: null,
-      overview: null,
-      responsibilities: [
-        "Event participation planning",
-        "Contract and budget coordination",
-        "Brand collateral preparation",
-        "Stakeholder and vendor coordination",
-        "Exhibition logistics and operational support",
+      overview:
+        "An education industry event providing opportunities to connect with education professionals, institutional stakeholders, and potential learners.",
+      objective:
+        "Strengthen brand presence within the education community and support professional relationship development.",
+      ownership: [
+        "Strategic event participation planning",
+        "Contract and financial coordination",
+        "Exhibition and brand collateral preparation",
+        "Stakeholder and vendor management",
+        "Event logistics and operational coordination",
       ],
-      scope: null,
+      highlights: [],
       budget: [{ type: "contracted", label: "Contracted event fee", value: "GBP 675" }],
       results: { registrations: null, attendance: null, other: [] },
       images: [{ src: null, alt: "Festival of Education Thailand 2026 — photo to be added" }],
@@ -263,23 +391,23 @@ window.PORTFOLIO = {
     {
       id: "mea-creativity-ai",
       title: "Creativity AI Solution for MEA",
+      subtitle: "Corporate Innovation & AI Workshop",
       company: "WeStride",
       client: "Metropolitan Electricity Authority (MEA)",
       category: "Corporate Workshops",
-      eventType: "Corporate AI & Innovation Workshop",
       date: null,
       venue: null,
       overview:
-        "A hands-on corporate workshop designed to help participants explore artificial intelligence and apply innovative solutions in a professional environment.",
-      responsibilities: [
-        "Workshop concept and planning",
-        "Client communication and requirements gathering",
-        "Training program and agenda development",
+        "A corporate learning initiative focused on artificial intelligence, creativity, and innovation in a professional environment.",
+      objective: null,
+      ownership: [
+        "Corporate client communication and requirements gathering",
+        "Workshop concept and program development",
         "Trainer and mentor coordination",
-        "Project timeline management",
-        "Workshop execution and facilitation",
+        "Project planning and timeline management",
+        "Workshop execution and participant engagement",
       ],
-      scope: null,
+      highlights: [],
       budget: [],
       results: { registrations: null, attendance: null, other: [] },
       images: [
@@ -289,23 +417,23 @@ window.PORTFOLIO = {
     {
       id: "bg-corporate-training",
       title: "BG Corporate Training",
+      subtitle: "Corporate Learning & Professional Development",
       company: "WeStride",
       client: "BG Container Glass (BGC)",
       category: "Corporate Workshops",
-      eventType: "Corporate Training & Workshop",
       date: null,
       venue: null,
       overview:
-        "A corporate training initiative designed around the client's learning and professional development requirements.",
-      responsibilities: [
-        "Corporate workshop planning",
-        "Client relationship management",
-        "Training agenda development",
-        "Trainer sourcing and coordination",
-        "Event logistics and execution",
-        "Project and stakeholder management",
+        "A tailored corporate training initiative designed to address organizational learning and professional development requirements.",
+      objective: null,
+      ownership: [
+        "Client relationship and stakeholder management",
+        "Corporate training project planning",
+        "Workshop agenda development",
+        "Professional trainer sourcing and coordination",
+        "Operational planning and project delivery",
       ],
-      scope: null,
+      highlights: [],
       budget: [],
       results: { registrations: null, attendance: null, other: [] },
       images: [
@@ -315,21 +443,23 @@ window.PORTFOLIO = {
     {
       id: "education-expo-2024",
       title: "Thailand Lifelong Learning & Education Expo 2024",
+      subtitle: "Exhibition & Brand Experience",
       company: "WeStride",
       client: null,
       category: "Exhibitions & Brand Activations",
-      eventType: "Exhibition & Brand Activation",
       date: "2024",
       venue: null,
-      overview: null,
-      responsibilities: [
-        "Exhibition planning and booth management",
-        "Brand activation and promotional activities",
+      overview:
+        "An education exhibition activation designed to showcase learning opportunities, strengthen brand visibility, and engage prospective customers.",
+      objective: null,
+      ownership: [
+        "Exhibition concept and operational planning",
+        "Booth management and brand activation",
         "Marketing collateral coordination",
-        "On-site team management",
-        "Visitor engagement",
+        "On-site team leadership",
+        "Audience engagement and lead generation activities",
       ],
-      scope: null,
+      highlights: [],
       budget: [],
       results: { registrations: null, attendance: null, other: [] },
       images: [
@@ -339,30 +469,45 @@ window.PORTFOLIO = {
     {
       id: "kol-influencer-campaign",
       title: "KOL & Influencer Marketing Campaign",
+      subtitle: "Strategic Brand & Influencer Activation",
       company: "WeStride",
       client: null,
       category: "Marketing Campaigns",
-      eventType: "Brand & Influencer Activation",
       date: null,
       venue: null,
-      overview: null,
-      responsibilities: [
-        "Campaign strategy and budget management",
-        "Influencer sourcing and negotiation",
+      overview:
+        "A performance-driven influencer marketing initiative designed to strengthen brand awareness, expand audience reach, and support customer acquisition.",
+      objective: null,
+      ownership: [
+        "Campaign strategy and financial management",
+        "Influencer sourcing, evaluation, and negotiation",
         "Partnership development",
-        "Creative and content coordination",
-        "Campaign execution",
-        "Performance tracking and ROI analysis",
+        "Creative direction and content coordination",
+        "Campaign execution and optimization",
+        "Performance measurement and ROI analysis",
       ],
-      scope: null,
-      budget: [{ type: "planned", label: "Campaign budget", value: "THB 1,000,000" }],
-      results: { registrations: null, attendance: null, other: ["5x ROI"] },
+      highlights: [],
+      budget: [{ type: "planned", label: "Marketing fund managed", value: "THB 1,000,000" }],
+      results: { registrations: null, attendance: null, other: ["5x campaign ROI"], hideAttendance: true },
       images: [{ src: null, alt: "Campaign visual to be added" }],
     },
   ],
 
+  approach: {
+    headline: "How I run a project.",
+    steps: [
+      { title: "Discover & Define", text: "Understand business objectives, audience needs, stakeholder expectations, and project requirements." },
+      { title: "Strategize & Design", text: "Develop the project concept, experience, execution strategy, and measurable success criteria." },
+      { title: "Plan & Manage", text: "Establish budgets, timelines, resources, vendor partnerships, and operational requirements." },
+      { title: "Lead & Execute", text: "Coordinate stakeholders, manage production, lead on-site operations, and ensure a seamless experience." },
+      { title: "Evaluate & Optimize", text: "Measure project performance, assess financial outcomes, identify opportunities for improvement, and translate insights into future strategies." },
+    ],
+  },
+
   gallery: {
-    intro: "Moments from the floor, the workshop room, and the team behind them.",
+    headline: "Behind every experience is a strategy, a team, and a purpose.",
+    intro:
+      "A collection of selected projects showcasing my experience across international exhibitions, corporate workshops, university events, networking experiences, brand activations, and on-site event management.",
     photos: [
       { src: "images/westride-expo-booth.jpg", alt: "The WeStride Thailand team running an expo booth together", caption: "Education Expo 2024 · WeStride" },
       { src: "images/westride-lego-workshop.jpg", alt: "Building a LEGO-based innovation exercise during a WeStride corporate workshop", caption: "Innovation workshop · WeStride" },
@@ -380,38 +525,61 @@ window.PORTFOLIO = {
 
   competencies: [
     {
-      title: "Event Management",
+      title: "Project & Strategic Leadership",
       items: [
-        "End-to-End Event Management",
-        "Event Concept Development",
-        "Exhibition & Brand Activation",
-        "Corporate Workshop Management",
-        "Event Hosting & MC",
-        "Event Production",
-        "On-site Operations",
-        "Attendee Experience",
+        "End-to-End Project Ownership",
+        "Strategic Event Planning",
+        "Multi-Project Management",
+        "Cross-functional Team Leadership",
+        "Stakeholder & Client Management",
+        "Project Timeline & Resource Management",
       ],
     },
     {
-      title: "Project Leadership",
+      title: "Financial & Commercial Management",
       items: [
-        "Strategic Planning",
-        "Budget Management",
+        "Quarterly Budget Planning",
+        "Financial Forecasting & Cost Control",
         "Vendor Sourcing & Negotiation",
-        "Stakeholder Management",
-        "Cross-functional Team Leadership",
-        "Project Timeline Management",
-        "Performance Evaluation",
-        "Revenue & ROI Tracking",
+        "Procurement Coordination",
+        "Revenue & ROI Analysis",
+        "Performance Reporting",
+      ],
+    },
+    {
+      title: "Event & Experience Management",
+      items: [
+        "Event Concept Development",
+        "Experiential Marketing",
+        "Exhibition & Brand Activation",
+        "Corporate Workshop Management",
+        "Event Production & Logistics",
+        "On-site Operations",
+        "Event Hosting & Facilitation",
+        "Audience Experience Design",
+      ],
+    },
+    {
+      title: "Marketing & Partnerships",
+      items: [
+        "Integrated Marketing Campaigns",
+        "Strategic Partnership Development",
+        "Influencer Marketing",
+        "Brand Communications",
+        "Lead Generation",
+        "Creative & Content Coordination",
       ],
     },
   ],
 
   closing: {
-    headline: "Let's create meaningful experiences.",
-    text: "I believe successful events go beyond execution. They require a clear strategy, creative thinking, strong operational management, and measurable business outcomes.",
-    textSecondary:
-      "My strength lies in taking full ownership of projects — bringing ideas to life, managing every detail, and delivering experiences that create value for both brands and audiences.",
+    headline: "Great experiences begin with great project leadership.",
+    paragraphs: [
+      "I believe successful events are not defined solely by how they look or how smoothly they run, but by the value they create for audiences, clients, and businesses.",
+      "My strength lies in taking full ownership of projects — connecting strategy with creativity, managing complexity, bringing stakeholders together, and transforming ideas into meaningful experiences with measurable outcomes.",
+      "I thrive in environments that require initiative, adaptability, collaboration, and accountability, where every project presents an opportunity to create something impactful.",
+    ],
+    signoff: "Let's turn ideas into experiences that make a difference.",
   },
 
   contact: {
